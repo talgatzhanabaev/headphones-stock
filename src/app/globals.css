@@ -1,0 +1,118 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1c2330;
+  --muted: #6b7482;
+  --line: #dfe3ea;
+  --primary: #2556d9;
+  --primary-dark: #1b43b0;
+  --danger: #c62f3b;
+  --good: #1f7a3f;
+  --warn: #a15c00;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45;
+}
+a { color: var(--primary); }
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.topbar-in { display: flex; align-items: center; gap: 28px; padding-top: 0; padding-bottom: 0; flex-wrap: wrap; }
+.brand { font-weight: 700; padding: 14px 0; white-space: nowrap; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { padding: 16px 12px; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; font-weight: 500; }
+nav a:hover { color: var(--text); }
+nav a.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.toolbar h1 { flex: 1; }
+.search { width: 240px; }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+.tabs a, .tabs button {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); text-decoration: none; cursor: pointer; font: inherit; font-size: 14px;
+}
+.tabs a.active, .tabs button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+table.grid { width: 100%; border-collapse: collapse; }
+.grid th, .grid td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.grid thead th { background: #f0f2f6; font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.grid tbody tr:last-child td { border-bottom: none; }
+.grid tbody tr:hover { background: #fafbfd; }
+.grid tfoot td { border-top: 2px solid var(--line); border-bottom: none; background: #fafbfd; }
+.num { text-align: right !important; }
+.nowrap { white-space: nowrap; }
+.actions { text-align: right; white-space: nowrap; }
+.muted { color: var(--muted); }
+.small-text { font-size: 13px; }
+
+.btn {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  cursor: pointer; font: inherit; color: var(--text);
+}
+.btn:hover { background: #f0f2f6; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-dark); }
+.btn.danger { color: var(--danger); }
+.btn.ghost { border-style: dashed; margin-top: 10px; }
+.btn.small { padding: 4px 10px; font-size: 13px; margin-left: 6px; }
+.btn:disabled { opacity: .6; cursor: default; }
+button.icon { border: none; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 2px 8px; }
+button.icon:hover:not(:disabled) { color: var(--danger); }
+button.icon:disabled { opacity: .3; cursor: default; }
+
+input, select, textarea {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  color: var(--text); width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #b9cbff; border-color: var(--primary); }
+
+.alert { padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; }
+.alert.error { background: #fdecee; color: #8f1d27; border: 1px solid #f4c3c8; }
+.stock-warn { color: var(--warn); font-size: 12px; margin-top: 3px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.card span { color: var(--muted); font-size: 13px; }
+.card b { font-size: 22px; }
+
+.badge { display: inline-block; min-width: 34px; text-align: center; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.badge.good { background: #e3f4e9; color: var(--good); }
+.badge.warn { background: #fff0d9; color: var(--warn); }
+.badge.bad { background: #fdecee; color: var(--danger); }
+
+select.status { padding: 4px 8px; width: auto; font-size: 13px; font-weight: 600; border-radius: 999px; }
+select.s-Новый { background: #e8efff; color: var(--primary-dark); }
+select.s-Отгружен { background: #e3f4e9; color: var(--good); }
+select.s-Отменён { background: #fdecee; color: var(--danger); }
+
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin: 14px 0 16px; }
+.filters label { flex: 1 1 170px; }
+.filters label.wide-field { flex: 2 1 320px; }
+.filters .btn { flex: 0 0 auto; }
+label > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+
+.overlay { position: fixed; inset: 0; background: rgba(20, 28, 45, .45); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; z-index: 20; }
+.modal { background: var(--surface); border-radius: 12px; padding: 20px 22px; width: 100%; max-width: 520px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.modal.wide { max-width: 860px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h2 { margin: 0; font-size: 19px; }
+.form { display: flex; flex-direction: column; gap: 14px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row2.inner { padding: 0; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.items .grid input, .items .grid select { padding: 6px 8px; }
+.items .grid input[type=number] { width: 100px; text-align: right; }
+
+@media (max-width: 680px) {
+  .row2 { grid-template-columns: 1fr; }
+  .search { width: 100%; }
+}
